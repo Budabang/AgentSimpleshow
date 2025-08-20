@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>D‑ID Agents Demo</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Favicon + Font -->
+  <link rel="icon" type="image/png" sizes="192x192"
+        href="https://studio.d-id.com/favicon/favicon-192x192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet" />
+
+  <!-- Styles (Vite bundelt das automatisch) -->
+  <script type="module" src="/main.js"></script>
+  <script type="module" src="webSpeechAPI.js"></script>
+</head>
+
+<body>
+  <div id="container">
+    <div class="main-content">
+
+    <!-- Header --------------------------------------------------- -->
+    <header class="header">
+      <div class="header-text">
+        <img src="attached_assets/Simpleshow Logo Final.png" alt="Simpleshow Logo" class="simpleshow-logo">
+        <span id="previewName">Customer Success Manager</span>
+        <span id="connectionLabel">Offline</span>
+      </div>
+    </header>
+
+    <!-- Avatar‑Video -------------------------------------------- -->
+    <div class="video-container">
+      <video id="idleVideo" autoplay loop muted class="idle-video"></video>
+      <video id="videoElement" autoplay class="speak-video"></video>
+    </div>
+
+    <!-- Registration Form --------------------------------- -->
+    <form id="registrationForm">
+      <input type="text"  id="firstName" placeholder="First Name"  required>
+      <input type="text"  id="lastName"  placeholder="Last Name" required>
+      <input type="email" id="email"     placeholder="Email"   required>
+      <label for="registrationLanguage">Select Speaking Language</label>
+      <select id="registrationLanguage" required>
+        <option value="en_US" selected>English</option>
+        <option value="de_DE">Deutsch</option>
+        <option value="es_ES">Español</option>
+        <option value="fr_FR">Français</option>
+        <option value="it_IT">Italiano</option>
+        <option value="ru_RU">Русский</option>
+        <option value="he_IL">עברית</option>
+      </select>
+      <button type="submit">Start Chat</button>
+    </form>
+
+    <!-- Chat‑Interface ------------------------------------------ -->
+    <div id="chatInterface" class="hidden">
+      <div class="inputsDiv">
+        <div class="lang-section">
+          <label class="lang-label" for="langSelect">Select Speaking Language</label>
+          <select id="langSelect" title="Sprache für Sprache‑zu‑Text">
+            <option value="de_DE" default>GER</option>
+            <option value="en_US">EN</option>
+          <option value="es_ES">ES</option>
+          <option value="fr_FR">FR</option>
+          <option value="it_IT">IT</option>
+          <option value="ru_RU">RU</option>
+          <option value="he_IL">HE</option>
+          </select>
+        </div>
+
+        <button id="speechButton" title="Spracheingabe starten">
+          <span class="material-symbols-outlined">mic</span>
+        </button>
+
+        <textarea id="textArea" placeholder="Type a message"></textarea>
+
+        <button id="sendButton" title="Nachricht senden">
+          <span class="material-symbols-outlined">send</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Antworten‑Area ------------------------------------------ -->
+    <div id="answers"></div>
+    </div>
+    <button class="chat-toggle" onclick="toggleChatHistory()">
+      <span class="material-symbols-outlined">chat</span>
+    </button>
+    <button class="resource-toggle" onclick="toggleResourceFeed()">
+      <span class="material-symbols-outlined">folder</span>
+    </button>
+    <div class="chat-history">
+      <h2>Chat Verlauf</h2>
+      <div id="messageHistory"></div>
+    </div>
+
+    <div class="resource-feed">
+      <h2>Resource Feed</h2>
+      <div id="resourceFeed"></div>
+    </div>
+  </div>
+
+  <!-- optional: reconnect / debug ------------------------------- -->
+  <div id="hidden" style="display:none">
+    <button id="reconnectButton">Reconnect</button>
+  </div>
+</body>
+</html>

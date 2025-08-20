@@ -1,0 +1,22 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "D‑ID Agents SDK Demo – Vite & Vanilla JS",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "vite build",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@d-id/client-sdk": "^1.1.0-beta.2",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.15.6",
+    "vite": "^6.3.4"
+  }
+}
